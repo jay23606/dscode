@@ -270,8 +270,8 @@ class WhenClauseParser {
       if (operator?.type === 'in' || operator?.type === 'notIn') {
         this.advance();
         const rightToken = this.advance();
-        if (!rightToken) {
-          throw new Error('Missing right-hand side of in');
+        if (rightToken?.type !== 'identifier') {
+          throw new Error('Expected a context key after in or not in');
         }
 
         const found = containsValue(this.resolveValue(rightToken), leftValue);
